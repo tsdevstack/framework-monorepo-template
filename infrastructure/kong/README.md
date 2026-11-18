@@ -27,9 +27,9 @@ npx tsdevstack sync
 
 The same Dockerfile is used locally and in the cloud (`infra:build-kong` writes it into its own build context). It contains:
 
-- `kong:3.8.0`
-- the OIDC plugin (`kong-oidc-v3` with `lua-resty-openidc`) for JWT validation through the auth service's JWKS; installed from GitHub at pinned versions because luarocks cannot install it on Kong 3.8
-- the tsdevstack plugins: `tsdevstack-strip-identity` (removes identity headers sent by clients, before any auth plugin runs), `tsdevstack-api-key` (checks partner API keys against Redis) and `tsdevstack-api-prefix` (removes `/api` from partner API requests)
+- `kong:3.9.4`
+- the OIDC plugin (`kong-oidc-v3` with `lua-resty-openidc`) for JWT validation through the auth service's JWKS; installed from GitHub at pinned versions
+- the tsdevstack plugins: `tsdevstack-strip-identity` (removes identity headers sent by clients, before any auth plugin runs), `tsdevstack-client-ip` (rate limits per visitor for the Next.js frontend's calls), `tsdevstack-trust` (sets the trust header your services check), `tsdevstack-opentelemetry` (Kong's spans; keeps a trace the frontend already sampled), `tsdevstack-api-key` (checks partner API keys against Redis) and `tsdevstack-api-prefix` (removes `/api` from partner API requests)
 - every plugin in your `kong-plugins/` folder
 - `KONG_PLUGINS` listing all of them
 - nginx shared memory caches for the OIDC plugin (`lua_shared_dict discovery` and `jwks`, in `/etc/kong/tsdevstack-nginx-http.conf`, included through `KONG_NGINX_HTTP_INCLUDE`), so Kong fetches the auth service's discovery document and signing keys once instead of on every JWT request

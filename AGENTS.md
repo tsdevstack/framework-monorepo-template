@@ -33,6 +33,8 @@ npx tsdevstack mcp:serve
 
 If set up during `init` (or via `npx skills add tsdevstack/skills`), a set of vendor-neutral skills triggers automatically for common work: the auth model, adding an endpoint, running locally, database schema changes, service/worker lifecycle, the Next.js BFF, the `nest-common` building blocks, secrets, messaging, storage, the deploy command model, and deploy troubleshooting. Each points at the docs for depth. Not installed? The MCP server and docs cover the same ground.
 
+`init` also adds `next-dev-loop`, the Next.js team's skill for checking a frontend change in the running app. It needs `next dev` running and `agent-browser` installed (`npm i -g agent-browser`).
+
 ## Project Structure
 
 ```
